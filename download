@@ -1,0 +1,69 @@
+# Al Muamalat — AAOIFI Imtihon Tayyorgarligi
+
+Islomiy moliya bo'yicha AAOIFI imtihonlariga tayyorgarlik sayti (96 savol, o'rganish rejimi, imtihon rejimi, flashkartalar, lug'at, admin panel).
+
+## Bu variant haqida (muhim)
+
+Bu — **backend'siz oddiy variant**. Barcha ma'lumotlar (progress, imtihon natijalari, admin tahrirlari) har bir foydalanuvchining **o'z brauzerida** saqlanadi. Bu quyidagini anglatadi:
+
+- ✅ Talabalar test yechadi, o'z natijasini va progressini ko'radi — hammasi ishlaydi.
+- ⚠️ Siz talabalar natijalarini masofadan ko'ra **olmaysiz** (Admin → Natijalar bo'limida faqat shu brauzerda yechilgan testlar ko'rinadi).
+- ⚠️ Admin panelda savolni tahrirlasangiz, o'zgarish faqat sizning brauzeringizda qoladi. Yangi savollar bankini saytga chiqarish uchun: Admin → Import/Eksport → **JSON eksport** qiling, so'ng quyidagi "Savollarni yangilash" bo'limiga qarang.
+- Talabalar natijalarini markazlashgan ko'rish kerak bo'lsa, keyinchalik Supabase'li versiyaga o'tish mumkin.
+
+Standart admin parol: `muamalat2026` (Admin → Sozlamalar bo'limida o'zgartiring — lekin parol ham brauzerda saqlanadi, bu demo darajasidagi himoya).
+
+## 1-qadam. Kompyuterda sinab ko'rish (ixtiyoriy)
+
+[Node.js](https://nodejs.org) o'rnatilgan bo'lishi kerak (LTS versiya). So'ng loyiha papkasida:
+
+```bash
+npm install
+npm run dev
+```
+
+Brauzerda `http://localhost:5173` ochiladi.
+
+## 2-qadam. GitHub'ga yuklash
+
+1. [github.com](https://github.com) da bepul hisob oching (agar yo'q bo'lsa).
+2. Yangi repository yarating: **New repository** → nom bering (masalan `exam-prep`) → **Private** tanlang → Create.
+3. Kodni yuklang. Eng oson yo'li — GitHub sahifasida **"uploading an existing file"** havolasini bosib, shu papkadagi barcha fayllarni (node_modules'dan tashqari!) sudrab tashlash. Yoki terminal orqali:
+
+```bash
+git init
+git add .
+git commit -m "Birinchi versiya"
+git branch -M main
+git remote add origin https://github.com/SIZNING_LOGIN/exam-prep.git
+git push -u origin main
+```
+
+## 3-qadam. Vercel'ga joylash
+
+1. [vercel.com](https://vercel.com) ga kiring → **Sign up with GitHub** (bepul Hobby tarifi yetarli).
+2. **Add New → Project** → GitHub'dagi `exam-prep` repository'ni tanlang → **Import**.
+3. Vercel Vite loyihasini avtomatik taniydi. Hech narsani o'zgartirmasdan **Deploy** tugmasini bosing.
+4. 1-2 daqiqadan so'ng sayt `exam-prep-xxxx.vercel.app` manzilida ishlaydi. Shu havolani darhol ulashish mumkin.
+
+## 4-qadam. O'z domeningizni ulash (exam.al-muamalat.uz)
+
+1. Vercel'da loyiha sahifasi → **Settings → Domains** → `exam.al-muamalat.uz` yozing → **Add**.
+2. Vercel sizga DNS yozuvni ko'rsatadi, odatda:
+   - Turi: **CNAME**
+   - Nom (host): `exam`
+   - Qiymat: `cname.vercel-dns.com`
+3. `al-muamalat.uz` domenini boshqaradigan joyga kiring (domen registratori yoki hosting paneli, masalan ahost/uz registrator paneli) → DNS sozlamalari → yuqoridagi CNAME yozuvni qo'shing.
+4. 10 daqiqadan bir necha soatgacha kutiladi (DNS tarqalishi). So'ng sayt `https://exam.al-muamalat.uz` da ochiladi, HTTPS sertifikatni Vercel avtomatik beradi.
+
+## Savollarni yangilash
+
+Savollar banki `src/App.jsx` faylining boshidagi `const SEED = {...}` qismida turadi.
+
+1. Saytda Admin panelga kiring → savollarni tahrirlang → **JSON eksport** qiling.
+2. Yuklab olingan JSON faylni oching, ichidagi `questions` massivini `src/App.jsx` dagi `SEED` obyektining `questions` qismiga almashtiring (yoki bu ishni Claude'ga topshiring — eksport faylni yuklab, "SEED'ni yangilab ber" deng).
+3. O'zgarishni GitHub'ga push qiling — Vercel avtomatik qayta joylaydi (1-2 daqiqa).
+
+## Keyingi bosqich (xohlaganda)
+
+Talabalar natijalarini markazlashgan ko'rish, haqiqiy xavfsiz admin login va tahrirlarning darhol hammaga ko'rinishi uchun **Supabase** (bepul boshlanadi) ulash mumkin. Kod tuzilishi bunga tayyor — `sGet/sSet/sDelete/sList` funksiyalarini Supabase so'rovlariga almashtirish kifoya.
